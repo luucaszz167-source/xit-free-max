@@ -1,1 +1,19 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.skynet.ffmax.external'
+    compileSdk 33
+    defaultConfig {
+        applicationId "com.skynet.ffmax.external"
+        minSdk 24
+        targetSdk 33
+        versionCode 1
+        versionName "1.0"
+        externalNativeBuild { cmake { cppFlags "-std=c++17" } }
+    }
+    externalNativeBuild { cmake { path "src/main/cpp/CMakeLists.txt" } }
+}
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.9.0'
+}
 
